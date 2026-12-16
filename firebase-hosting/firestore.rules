@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public school portal collections for Navithya Nanasala
+    // If you add Firebase Authentication later, restrict writes to authenticated users/admins.
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+    match /payments/{paymentId} {
+      allow read, write: if true;
+    }
+  }
+}
